@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+logs/
+models/
+data/raw/
+data/corpus/
+data/v3/train_*.pt
+results/v3/states/
+results/v3/partial/
+results/v3/adapters/*/*
+!results/v3/adapters/*/log.json
+template/
+*.docx

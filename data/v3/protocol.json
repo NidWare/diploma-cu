@@ -1,0 +1,250 @@
+{
+ "date": "2026-11-24T16:19:20",
+ "model": "qwen",
+ "n_dev": 407,
+ "ps_scores": {
+  "A/en/whole/L2": 0.979,
+  "A/en/whole/L4": 0.966,
+  "A/en/whole/L6": 0.945,
+  "A/en/copy_whole": 0.986,
+  "A/en/multi/L2": 0.394,
+  "A/en/multi/L4": 0.424,
+  "A/en/multi/L6": 0.409,
+  "A/en/copy_multi": 0.97,
+  "A/ru/whole/L2": 0.948,
+  "A/ru/whole/L4": 0.862,
+  "A/ru/whole/L6": 0.81,
+  "A/ru/copy_whole": 0.966,
+  "A/ru/multi/L2": 0.219,
+  "A/ru/multi/L4": 0.321,
+  "A/ru/multi/L6": 0.314,
+  "A/ru/copy_multi": 0.956,
+  "A/rule": 0.8958,
+  "A/copy_min": 0.956,
+  "B/en/whole/L2": 1.0,
+  "B/en/whole/L4": 0.993,
+  "B/en/whole/L6": 0.986,
+  "B/en/copy_whole": 1.0,
+  "B/en/multi/L2": 0.47,
+  "B/en/multi/L4": 0.47,
+  "B/en/multi/L6": 0.424,
+  "B/en/copy_multi": 0.985,
+  "B/ru/whole/L2": 0.828,
+  "B/ru/whole/L4": 0.931,
+  "B/ru/whole/L6": 0.879,
+  "B/ru/copy_whole": 0.862,
+  "B/ru/multi/L2": 0.248,
+  "B/ru/multi/L4": 0.38,
+  "B/ru/multi/L6": 0.518,
+  "B/ru/copy_multi": 0.927,
+  "B/rule": 0.9473,
+  "B/copy_min": 0.862,
+  "C/en/whole/L2": 1.0,
+  "C/en/whole/L4": 1.0,
+  "C/en/whole/L6": 0.993,
+  "C/en/copy_whole": 1.0,
+  "C/en/multi/L2": 0.439,
+  "C/en/multi/L4": 0.424,
+  "C/en/multi/L6": 0.424,
+  "C/en/copy_multi": 1.0,
+  "C/ru/whole/L2": 0.983,
+  "C/ru/whole/L4": 0.948,
+  "C/ru/whole/L6": 0.914,
+  "C/ru/copy_whole": 1.0,
+  "C/ru/multi/L2": 0.19,
+  "C/ru/multi/L4": 0.321,
+  "C/ru/multi/L6": 0.336,
+  "C/ru/copy_multi": 0.993,
+  "C/rule": 0.9637,
+  "C/copy_min": 0.993,
+  "D/en/whole/L2": 0.986,
+  "D/en/whole/L4": 0.973,
+  "D/en/whole/L6": 0.966,
+  "D/en/copy_whole": 1.0,
+  "D/en/multi/L2": 0.409,
+  "D/en/multi/L4": 0.394,
+  "D/en/multi/L6": 0.364,
+  "D/en/copy_multi": 0.955,
+  "D/ru/whole/L2": 0.828,
+  "D/ru/whole/L4": 0.759,
+  "D/ru/whole/L6": 0.724,
+  "D/ru/copy_whole": 0.931,
+  "D/ru/multi/L2": 0.175,
+  "D/ru/multi/L4": 0.212,
+  "D/ru/multi/L6": 0.248,
+  "D/ru/copy_multi": 0.934,
+  "D/rule": 0.8555,
+  "D/copy_min": 0.931
+ },
+ "ps_variant": "C",
+ "ps_rule": "among variants whose copy control is >= 0.95 for every language and word kind: highest whole-word readability (mean of en, ru at states 4 and 6)",
+ "ps_shots": {
+  "ru": [
+   "кошка",
+   "быстро",
+   "городами",
+   "читает",
+   "зелёного"
+  ],
+  "en": [
+   "cat",
+   "quickly",
+   "gardens",
+   "reads",
+   "yellow"
+  ]
+ },
+ "cache_identical": 0.9791666666666666,
+ "restore_candidates": {
+  "R1/en": {
+   "clean": 0.915,
+   "typo": 0.777
+  },
+  "R1/ru": {
+   "clean": 0.749,
+   "typo": 0.538
+  },
+  "R1/balanced": 0.7447,
+  "R2/en": {
+   "clean": 0.943,
+   "typo": 0.766
+  },
+  "R2/ru": {
+   "clean": 0.846,
+   "typo": 0.504
+  },
+  "R2/balanced": 0.7649,
+  "R3/en": {
+   "clean": 0.976,
+   "typo": 0.768
+  },
+  "R3/ru": {
+   "clean": 0.867,
+   "typo": 0.524
+  },
+  "R3/balanced": 0.7838
+ },
+ "restore_variant": "R3",
+ "restore_prompt": {
+  "ru": "В каждом примере одно слово выделено звёздочками. Напиши это слово правильно. Если в нём нет ошибки, повтори его без изменений.\n\nМы пошли в *магазн* за хлебом.\nПравильно: магазин\n\nВчера весь день шёл сильный *дождь*.\nПравильно: дождь\n\nОн купил новую *книгу* о космосе.\nПравильно: книгу\n\nДети *игарют* во дворе после школы.\nПравильно: играют\n\n{sent}\nПравильно:",
+  "en": "In each example one word is marked with asterisks. Write this word correctly. If it has no mistake, repeat it unchanged.\n\nWe went to the *stroe* to buy bread.\nCorrect: store\n\nIt rained heavily all day *yesterday*.\nCorrect: yesterday\n\nHe bought a new *book* about space.\nCorrect: book\n\nThe children are *plaiyng* in the yard.\nCorrect: playing\n\n{sent}\nCorrect:"
+ },
+ "restore_dev": {
+  "en/clean": 0.915,
+  "en/clean/examples": [
+   [
+    "Queen",
+    "Queen"
+   ],
+   [
+    "Mitchell",
+    "Mitchell"
+   ],
+   [
+    "edible",
+    "edible"
+   ],
+   [
+    "stamp",
+    "stamp"
+   ],
+   [
+    "seem",
+    "seem"
+   ],
+   [
+    "disc",
+    "disk"
+   ]
+  ],
+  "en/typo_replace": 0.726,
+  "en/typo_replace/examples": [
+   [
+    "Quwwn",
+    "Queen"
+   ],
+   [
+    "Mitvhell",
+    "Mittelbach"
+   ],
+   [
+    "edinle",
+    "dishes"
+   ],
+   [
+    "syamp",
+    "symphony"
+   ],
+   [
+    "swwm",
+    "swimming"
+   ],
+   [
+    "didc",
+    "disk"
+   ]
+  ],
+  "en/typo_insert": 0.83,
+  "en/typo_delete": 0.703,
+  "en/typo_transpose": 0.848,
+  "en/typo_mean": 0.777,
+  "ru/clean": 0.749,
+  "ru/clean/examples": [
+   [
+    "можно",
+    "можно"
+   ],
+   [
+    "автор",
+    "автора"
+   ],
+   [
+    "получения",
+    "получения"
+   ],
+   [
+    "даже",
+    "даже"
+   ],
+   [
+    "ничего",
+    "ничего"
+   ],
+   [
+    "целью",
+    "целью"
+   ]
+  ],
+  "ru/typo_replace": 0.482,
+  "ru/typo_replace/examples": [
+   [
+    "можнл",
+    "можно"
+   ],
+   [
+    "автрр",
+    "автор"
+   ],
+   [
+    "полученич",
+    "получения"
+   ],
+   [
+    "дажн",
+    "даже"
+   ],
+   [
+    "ничегл",
+    "ничего"
+   ],
+   [
+    "цнлью",
+    "целиком"
+   ]
+  ],
+  "ru/typo_insert": 0.6,
+  "ru/typo_delete": 0.508,
+  "ru/typo_transpose": 0.563,
+  "ru/typo_mean": 0.538
+ }
+}
